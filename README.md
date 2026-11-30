@@ -5,7 +5,7 @@
 
 ## Pipeline
 
-![G2B Bid Checker Pipeline](./assets/pipeline.png)
+![alt text](image.png)
 
 ```text
 G2B Open API
