@@ -65,7 +65,7 @@ if __name__ == "__main__":
 
     results = []
     with requests.Session() as session:
-        for bid in bids[:10]:
+        for bid in bids[:20]:
             documents = extract_bid_documents(session, bid)
             result = {"bidNtceNo": bid["bidNtceNo"], "documents": documents}
             # TODO: 추출 본문에서 "중소기업" 검색
