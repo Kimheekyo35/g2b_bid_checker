@@ -1,0 +1,4 @@
+requests
+python-dotenv
+pypdf
+pyhwp==0.1b15
