@@ -1,6 +1,10 @@
 import json
 from pathlib import Path
 
+"""
+중소기업이라는 워딩이 어떻게 들어가는지 파악하기 위해 json 추출
+"""
+
 BASE = Path(__file__).resolve().parent
 
 id_list = []
