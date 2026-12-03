@@ -128,11 +128,11 @@ if __name__ == "__main__":
     results = []
     with requests.Session() as session:
         # 가져오는 중소기업 개수 조절
-        for bid in bids[:50]:
+        for bid in bids[:]:
             documents = extract_bid_documents(session, bid)
             result = {"bidNtceNo": bid["bidNtceNo"], "documents": documents}
             results.append(result)
-            print(json.dumps(result, ensure_ascii=False, indent=2), flush=True)
+            json.dumps(result, ensure_ascii=False, indent=2)
 
     save_json(base / "bid_documents_preview.json", results)
     print(f"공고 {len(results)}건의 처리 결과를 bid_documents_preview.json에 저장했습니다.")

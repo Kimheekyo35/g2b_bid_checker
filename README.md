@@ -14,7 +14,7 @@ G2B Open API
       ↓
 PDF / HWP 문서 처리
       ↓
-pypdf / hwp5txt 텍스트 추출
+PDF는 pypdf로 본문 추출, HWP는 XML로 변환 후 표 셀을 포함한 본문 추출
       ↓
 중소기업 관련 문구 분석
       ↓
@@ -35,8 +35,10 @@ Outlook Email
 ### 2. 첨부문서 처리
 API 응답의 `ntceSpecDocUrl1`, `ntceSpecDocUrl2`, `ntceSpecDocUrl3` 등의 필드에서 첨부문서 URL을 추출하고 파일을 다운로드합니다.
 
-- **PDF** → PyPDF로 텍스트 추출
-- **HWP** → hwp5txt로 텍스트 직접 추출
+- **PDF**는 `pypdf`로 각 페이지의 텍스트를 읽습니다.
+- **HWP**는 `hwp5proc xml`로 XML로 변환한 뒤, 본문과 표 셀 안의 문단에서 텍스트를 추출합니다. `hwp5txt`는 표 전체를 `<표>`로 표시해 셀 안의 글자가 빠집니다. XML에서는 서식 때문에 나뉜 텍스트도 문단 안에서 이어 붙이므로, 표 안의 `중소기업`도 검색할 수 있습니다.
+
+HWP를 XML로 변환하는 도중 `UnicodeDecodeError`가 발생하면 원본 HWP에서 표 셀을 포함한 문단을 직접 읽습니다. 이때 UTF-16으로 해석할 수 없는 문자는 `�`로 표시하고 나머지 텍스트는 계속 추출합니다.
 
 ### 3. 중소기업 관련 내용 탐지
 추출된 텍스트에서 `중소기업` 등 관련 표현을 탐지합니다.
@@ -73,7 +75,7 @@ Outlook을 통해 관련 입찰공고를 자동으로 이메일로 전달합니�
 - [ ] G2B Open API 데이터 수집
 - [ ] 첨부문서 자동 다운로드
 - [ ] PDF 텍스트 추출
-- [x] HWP 텍스트 직접 추출
+- [x] HWP 본문과 표 셀의 텍스트 추출
 - [ ] 중소기업 관련 Keyword Detection
 - [ ] 중소기업 참여조건 분석 고도화
 - [ ] Power Automate 연동
@@ -81,7 +83,7 @@ Outlook을 통해 관련 입찰공고를 자동으로 이메일로 전달합니�
 ## 첨부문서 추출 실행
 
 Python 환경에 `python -m pip install -r requirements.txt`로 의존성을 설치합니다.
-HWP 5 문서는 pyhwp에 포함된 `hwp5txt`로 읽습니다. 실행 환경의 PATH에 `hwp5txt`가 있어야 합니다.
+HWP 5 문서의 XML 변환에는 `pyhwp`에 포함된 `hwp5proc`를 사용합니다. 실행 환경의 `PATH`에 `hwp5proc`가 있어야 합니다.
 
 프로젝트의 `.env`에 `DATA_GO_KR_SERVICE_KEY`를 설정하고 `python callapi.py`을 실행합니다.
 한국 시간 기준 오늘을 포함한 최근 6일간의 공고를 조회하고, 작업 디렉터리의 `all_bids.json`을 이번 조회 결과로 교체합니다.
