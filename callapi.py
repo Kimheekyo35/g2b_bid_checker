@@ -26,7 +26,7 @@ BID_FIELDS = (
     "bidNtceNo", "rgstTyNm", "refNo", "bidNtceNm", "bidMethdNm", "cntrctCnclsMthdNm",
     *(f"ntceSpecDocUrl{i}" for i in range(1, 6)),
     *(f"ntceSpecFileNm{i}" for i in range(1, 6)),
-    "bidNtceDtlUrl", "bidNtceUrl", "asignBdgtAmt",
+    "bidNtceDtlUrl", "bidNtceUrl", "asignBdgtAmt", "bidPrtcptLmtYn", 
 )
 
 
@@ -111,13 +111,14 @@ if __name__ == "__main__":
     end = datetime.now(ZoneInfo("Asia/Seoul")).date()
     # 6일 전 (api최대 6일)
     begin = end - timedelta(days=6)
+    print(end)
     all_bids = []
     for endpoint in ENDPOINTS.values():
         all_bids.extend(fetch_all_bids(
             service_key=SERVICE_KEY,
             endpoint=endpoint,
             begin_dt=begin.strftime("%Y%m%d0000"),
-            end_dt=end.strftime("%Y%m%d0000"),
+            end_dt=end.strftime("%Y%m%d2359"),
         ))
     save_json("all_bids.json", all_bids)
 

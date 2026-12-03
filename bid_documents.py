@@ -111,7 +111,7 @@ def extract_bid_documents(session, bid):
             status = "no_text"
             if text:
                 # 중소기업과 관련된 게 하나라도 있으면 status를 ok로 둠, 아니면 no_match
-                status = "ok" if any(keyword in text for keyword in BID_EXPERSSION) else "no_match"
+                status = "중소기업 있음" if any(keyword in text for keyword in BID_EXPERSSION) else "-"
             result.update(text=text, status=status)
             break
         results.append(result)
